@@ -1,0 +1,720 @@
+<title>Шары над Бенидормом</title>
+<style>
+  :root {
+    --bg: #EEF1F4;
+    --surface: #FFFFFF;
+    --surface-2: #F7F9FA;
+    --ink: #1C2733;
+    --ink-2: #4E5D6B;
+    --ink-3: #75828E;
+    --line: #DCE2E8;
+    --accent: #C75D1F;
+    --accent-soft: #FBEFE5;
+    --accent-2: #2E68A6;
+    --accent-2-soft: #E8F0F8;
+    --good: #2E7D4F;
+    --good-soft: #E7F3EC;
+    --warn: #A16A10;
+    --warn-soft: #FAF2DF;
+    --bad: #B3383D;
+    --bad-soft: #F9E9EA;
+    --chart-1: #C75D1F;
+    --chart-2: #2E68A6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #10161D;
+      --surface: #19212B;
+      --surface-2: #1F2933;
+      --ink: #E9EDF1;
+      --ink-2: #A6B2BD;
+      --ink-3: #7B8793;
+      --line: #2B3641;
+      --accent: #D07A2E;
+      --accent-soft: #2E2318;
+      --accent-2: #5487C2;
+      --accent-2-soft: #182636;
+      --good: #5CB884;
+      --good-soft: #16261D;
+      --warn: #D9A84E;
+      --warn-soft: #2A2213;
+      --bad: #E0797E;
+      --bad-soft: #2E1A1B;
+      --chart-1: #D07A2E;
+      --chart-2: #5487C2;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10161D;
+    --surface: #19212B;
+    --surface-2: #1F2933;
+    --ink: #E9EDF1;
+    --ink-2: #A6B2BD;
+    --ink-3: #7B8793;
+    --line: #2B3641;
+    --accent: #D07A2E;
+    --accent-soft: #2E2318;
+    --accent-2: #5487C2;
+    --accent-2-soft: #182636;
+    --good: #5CB884;
+    --good-soft: #16261D;
+    --warn: #D9A84E;
+    --warn-soft: #2A2213;
+    --bad: #E0797E;
+    --bad-soft: #2E1A1B;
+    --chart-1: #D07A2E;
+    --chart-2: #5487C2;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px 80px; }
+
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.25; text-wrap: balance; }
+  h1 { font-size: clamp(30px, 5.5vw, 44px); margin: 0 0 12px; font-weight: 700; }
+  h2 { font-size: clamp(23px, 3.6vw, 29px); margin: 0 0 14px; }
+  h3 { font-size: 19px; margin: 26px 0 10px; }
+  p { margin: 0 0 14px; max-width: 72ch; }
+  a { color: var(--accent-2); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  strong { font-weight: 650; }
+
+  .hero { padding: 56px 0 8px; }
+  .eyebrow {
+    font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent); font-weight: 700; margin-bottom: 14px;
+  }
+  .lede { font-size: 18px; color: var(--ink-2); max-width: 64ch; }
+  .meta { font-size: 13px; color: var(--ink-3); margin-top: 18px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+
+  section { margin-top: 56px; scroll-margin-top: 20px; }
+  .sec-label {
+    font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink-3); font-weight: 700; margin-bottom: 6px;
+  }
+  .sec-label span { color: var(--accent); }
+
+  .toc {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    padding: 20px 24px; margin-top: 36px;
+  }
+  .toc ol { margin: 8px 0 0; padding-left: 22px; columns: 2; column-gap: 32px; }
+  .toc li { margin-bottom: 6px; font-size: 15px; break-inside: avoid; }
+  .toc a { color: var(--ink-2); }
+  @media (max-width: 620px) { .toc ol { columns: 1; } }
+
+  .verdict-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 20px 0; }
+  .verdict {
+    border-radius: 10px; padding: 18px 20px; border: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .verdict .tag {
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; padding: 3px 10px; border-radius: 99px; margin-bottom: 10px;
+  }
+  .verdict.no .tag { background: var(--bad-soft); color: var(--bad); }
+  .verdict.yes .tag { background: var(--good-soft); color: var(--good); }
+  .verdict.mid .tag { background: var(--warn-soft); color: var(--warn); }
+  .verdict p { font-size: 15px; margin: 0; color: var(--ink-2); }
+  .verdict b { color: var(--ink); }
+
+  .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin: 22px 0; }
+  .stat {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .stat .num {
+    font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 26px; font-weight: 700; color: var(--accent); line-height: 1.15;
+  }
+  .stat .cap { font-size: 13px; color: var(--ink-2); margin-top: 6px; line-height: 1.45; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    padding: 20px 24px; margin: 18px 0;
+  }
+  .card.flame { border-left: 3px solid var(--accent); }
+  .card h3 { margin-top: 0; }
+
+  .note {
+    background: var(--warn-soft); border-radius: 8px; padding: 12px 16px;
+    font-size: 14px; color: var(--ink-2); margin: 14px 0;
+  }
+  .note b { color: var(--warn); }
+
+  .quote {
+    margin: 18px 0; padding: 14px 20px; border-left: 3px solid var(--accent-2);
+    background: var(--accent-2-soft); border-radius: 0 8px 8px 0;
+    font-style: italic; color: var(--ink-2); font-size: 15px;
+  }
+  .quote .who { display: block; font-style: normal; font-size: 13px; color: var(--ink-3); margin-top: 6px; }
+
+  .table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; min-width: 560px; }
+  th {
+    text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: 0.07em;
+    color: var(--ink-3); font-weight: 700; padding: 12px 14px; border-bottom: 1px solid var(--line);
+    background: var(--surface-2);
+  }
+  td { padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  td.n {
+    font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  td .sub { display: block; font-size: 13px; color: var(--ink-3); }
+  tfoot td { background: var(--surface-2); font-weight: 650; }
+
+  .steps { counter-reset: step; list-style: none; padding: 0; margin: 22px 0; }
+  .steps > li {
+    counter-increment: step; position: relative; padding: 0 0 22px 56px;
+  }
+  .steps > li::before {
+    content: counter(step);
+    position: absolute; left: 0; top: 0;
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent);
+    font-family: Georgia, serif; font-weight: 700; font-size: 17px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .steps > li::after {
+    content: ""; position: absolute; left: 17.5px; top: 42px; bottom: 4px;
+    width: 1px; background: var(--line);
+  }
+  .steps > li:last-child::after { display: none; }
+  .steps b.t { display: block; font-size: 16.5px; margin-bottom: 4px; }
+  .steps p { font-size: 15px; color: var(--ink-2); margin-bottom: 6px; }
+  .steps .give { font-size: 13.5px; color: var(--good); font-weight: 600; }
+
+  .risk { list-style: none; padding: 0; margin: 20px 0; }
+  .risk li {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    padding: 14px 18px; margin-bottom: 10px; font-size: 15px; color: var(--ink-2);
+  }
+  .risk li b { color: var(--ink); display: block; margin-bottom: 2px; }
+
+  .chart-block { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px 24px; margin: 20px 0; }
+  .chart-title { font-weight: 650; margin-bottom: 2px; }
+  .chart-sub { font-size: 13px; color: var(--ink-3); margin-bottom: 16px; }
+  .bar-line { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .bar-name { flex: 0 0 150px; font-size: 14px; color: var(--ink-2); text-align: right; }
+  .bar-track { flex: 1; }
+  .bar-fill { height: 26px; border-radius: 0 4px 4px 0; min-width: 3px; }
+  .bar-val {
+    font-family: ui-monospace, "SF Mono", Consolas, monospace; font-variant-numeric: tabular-nums;
+    font-size: 14px; color: var(--ink); white-space: nowrap;
+  }
+  .chart-foot { font-size: 12.5px; color: var(--ink-3); margin-top: 10px; }
+  @media (max-width: 560px) { .bar-name { flex-basis: 96px; font-size: 12.5px; } }
+
+  .links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin: 20px 0; }
+  .link-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; }
+  .link-card h3 { margin: 0 0 10px; font-size: 16px; }
+  .link-card ul { margin: 0; padding: 0; list-style: none; }
+  .link-card li { margin-bottom: 8px; font-size: 14px; line-height: 1.45; }
+  .lang {
+    display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em;
+    padding: 1px 6px; border-radius: 4px; vertical-align: 1px; margin-right: 6px;
+    background: var(--surface-2); color: var(--ink-3); border: 1px solid var(--line);
+  }
+  .lang.ru { background: var(--good-soft); color: var(--good); border-color: transparent; }
+
+  .footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); }
+  .footer p { max-width: none; }
+</style>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">Исследование бизнеса · Коста-Бланка, Испания</div>
+    <h1>Шары над Бенидормом</h1>
+    <p class="lede">Можно ли открыть в Бенидорме бизнес полётов на воздушных шарах, как в Каппадокии: конкуренты, законы, обучение, цены на шары и расчёт прибыли. Всё с источниками.</p>
+    <div class="meta">
+      <span>14 августа 2026</span>
+      <span>60+ источников (AESA, EASA, ENAIRE, сайты операторов, прайсы производителей)</span>
+      <span>6 ключевых цифр перепроверены независимо</span>
+    </div>
+
+    <nav class="toc">
+      <div class="sec-label">Содержание</div>
+      <ol>
+        <li><a href="#verdict">Главный вывод коротко</a></li>
+        <li><a href="#why-not">Почему в Бенидорме никто не летает</a></li>
+        <li><a href="#competitors">Конкуренты: кто, где, почём</a></li>
+        <li><a href="#cappadocia">Испания против Каппадокии</a></li>
+        <li><a href="#where">Где реально летать, живя в Бенидорме</a></li>
+        <li><a href="#howto">Как открыть: пошаговый план</a></li>
+        <li><a href="#pilot">Как самому стать пилотом</a></li>
+        <li><a href="#equipment">Шары: где купить и сколько стоят</a></li>
+        <li><a href="#economics">Экономика: сколько можно заработать</a></li>
+        <li><a href="#risks">Подводные камни</a></li>
+        <li><a href="#action">Что делать дальше: рекомендация</a></li>
+        <li><a href="#links">Все ссылки и видео</a></li>
+      </ol>
+    </nav>
+  </header>
+
+  <!-- ============ 1. ВЕРДИКТ ============ -->
+  <section id="verdict">
+    <div class="sec-label"><span>01</span> · Главный вывод</div>
+    <h2>Коротко: над Бенидормом — нельзя, рядом — можно, но это нишевый бизнес</h2>
+
+    <div class="verdict-grid">
+      <div class="verdict no">
+        <span class="tag">Нельзя</span>
+        <p><b>Летать прямо над Бенидормом не выйдет.</b> Морской бриз, горы вплотную к морю, небоскрёбы и правила высоты. Поэтому здесь нет ни одного шара — и не будет ни у кого.</p>
+      </div>
+      <div class="verdict yes">
+        <span class="tag">Можно</span>
+        <p><b>Летать в долинах в 40–90 км от города — реально.</b> Там уже летают конкуренты. Схема рынка: «продаём туристам на побережье — летаем в глубине».</p>
+      </div>
+      <div class="verdict mid">
+        <span class="tag">Осторожно</span>
+        <p><b>Это не Каппадокия.</b> Весь испанский рынок в ~50 раз меньше турецкого. Заработать 30–50 тыс. € в год реально, разбогатеть быстро — нет.</p>
+      </div>
+    </div>
+
+    <p><b>Что это значит для вас, в двух словах:</b></p>
+    <p>1. Пустой Бенидорм — это не «свободная ниша», а «здесь физически нельзя». Это главный ответ на ваш вопрос «почему тут никто не летает». Все проверки это подтвердили.</p>
+    <p>2. Но сама ниша <b>продаж</b> в Бенидорме действительно почти пуста: в целой провинции Аликанте всего один оператор шаров (Aeroglobo), билеты по 185–209 €, а миллионы туристов Бенидорма никто всерьёз не обрабатывает.</p>
+    <p>3. Открыть бизнес можно без сложной лицензии авиакомпании: в Испании достаточно <b>бесплатной декларации</b> в авиационное агентство AESA. Самое долгое — стать пилотом (1,5–2 года) или найти его.</p>
+    <p>4. Вложения: от ~5 тыс. € (перепродажа чужих полётов — проверка спроса) до ~60–90 тыс. € (свой б/у шар) или ~130 тыс. € (новый шар на 8 мест со всем оборудованием).</p>
+  </section>
+
+  <!-- ============ 2. ПОЧЕМУ НЕ ЛЕТАЮТ ============ -->
+  <section id="why-not">
+    <div class="sec-label"><span>02</span> · Ответ на главный вопрос</div>
+    <h2>Почему в Бенидорме нет ни одного шара</h2>
+
+    <p>Это не потому, что «никто не догадался». Есть три физические причины, и каждая по отдельности уже закрывает вопрос.</p>
+
+    <div class="stat-row">
+      <div class="stat"><div class="num">94%</div><div class="cap">дней августа на побережье Аликанте дует морской бриз — данные Университета Аликанте</div></div>
+      <div class="stat"><div class="num">≤15 км/ч</div><div class="cap">максимальный ветер, при котором шар вообще может взлететь (оптимум 6–11 км/ч)</div></div>
+      <div class="stat"><div class="num">1410 м</div><div class="cap">гора Пуч-Кампана — всего в 7,8 км от моря. Ровных полей для старта и посадки у города нет</div></div>
+      <div class="stat"><div class="num">300 м</div><div class="cap">минимальная высота полёта над застройкой по правилам ЕС — а сесть в городе всё равно негде</div></div>
+    </div>
+
+    <h3>Причина 1. Ветер: у моря шар летает только «в окно», которого нет</h3>
+    <p><b>Что:</b> шар взлетает только в спокойном воздухе, поэтому во всём мире летают на рассвете. Но на побережье Аликанте рассвет — это как раз момент, когда ветер «переключается»: ночью дует с суши в море (терраль), после восхода — с моря на сушу (бриз). По исследованию Университета Аликанте бриз дует 94% дней в августе и даже зимой — больше половины дней <a href="https://www.divulgameteo.es/archivos/articulos/meteoroteca/Ocurrencia-brisa-marina-Alicante.pdf">[исследование, PDF]</a>.</p>
+    <p><b>Зачем это знать:</b> шар не управляется по направлению — куда ветер, туда и он. В единственное спокойное утреннее окно ветер у берега тянет в сторону моря. Шар с пассажирами над водой — это то, чего боится любой пилот.</p>
+    <p><b>Что даёт:</b> понимание, что проблема не решается деньгами. Каталонские операторы прямо пишут: на побережье не летаем, слишком много отмен <a href="https://www.gloobo.es/faqs/">[FAQ оператора Gloobo]</a>.</p>
+
+    <h3>Причина 2. Рельеф и застройка: негде взлетать и негде садиться</h3>
+    <p>Бенидорм зажат между горами и морем: Пуч-Кампана (1410 м) в 7,8 км от воды <a href="https://es.wikipedia.org/wiki/Puig_Campana">[вики]</a>, хребет Сьерра-Элада — природный парк со скалами 300 м прямо в море <a href="https://es.wikipedia.org/wiki/Parque_natural_de_la_Sierra_Helada">[вики]</a>, а сам город — «средиземноморский Манхэттен» с башнями под 200 м. Шару нужны ровные поля на старте и десятки запасных полей по маршруту для посадки. Здесь их нет.</p>
+
+    <h3>Причина 3. Правила полётов</h3>
+    <p>По европейским правилам (SERA.5005) над городом нужно держать минимум 300 м над самым высоким зданием, а садиться в населённом пункте нельзя <a href="https://www.examenpilotos.com/examen-ppl/legislacion-aerea/alturas-minimas">[разбор правила]</a>. Аэропорт Аликанте в ~50 км — его контролируемая зона Бенидорм не накрывает, так что запрет не в этом. Дело именно в ветре, рельефе и посадке.</p>
+
+    <div class="card flame">
+      <h3>Проверка: а как же «полёт на шаре в Бенидорме», который продаётся в интернете?</h3>
+      <p style="margin-bottom:0">Такие страницы есть — но это перекупщики. Агентство Excursiones Benidorm продаёт полёты компании Aeroglobo: клиента везут за ~80–90 км, в зону Эльче/Катраль, и там он летает <a href="https://www.excursionesbenidorm.com/es/vuelos-en-globo.html">[страница агентства]</a>. Ни одной стартовой площадки в районе Бенидорма нет ни у кого — это перепроверено отдельным поиском. Официальный список мест вылета шаров в регионе Валенсия: Бокайрент, Катраль, Онтиньент, Вента-дель-Моро, Вилафамес — всё в глубине, ни одного на берегу <a href="https://activo.comunitatvalenciana.com/en/recursos/hot-air-ballooning">[портал туризма региона]</a>.</p>
+    </div>
+  </section>
+
+  <!-- ============ 3. КОНКУРЕНТЫ ============ -->
+  <section id="competitors">
+    <div class="sec-label"><span>03</span> · Рынок</div>
+    <h2>Конкуренты: кто, где и почём летает</h2>
+
+    <h3>Рядом с вами (провинции Аликанте, Валенсия, Мурсия)</h3>
+    <p>На весь регион — три компании. В провинции Аликанте — одна.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Оператор</th><th>Где летает</th><th>От Бенидорма</th><th>Цена за человека</th><th>Отзывы (спрос)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><a href="https://aeroglobo.com/en/flights">Aeroglobo</a><span class="sub">работает 30+ лет, семейный бизнес</span></td>
+            <td>Катраль / Эльче (юг провинции Аликанте)</td>
+            <td class="n">~80–90 км</td>
+            <td class="n">185 € <span class="sub">приват на двоих 900 €</span></td>
+            <td class="n">298 на TripAdvisor</td>
+          </tr>
+          <tr>
+            <td><a href="https://totglobo.com/es">Tot Globo</a><span class="sub">с 1998, первый в регионе с допуском AESA</span></td>
+            <td>Бокайрент, горы Сьерра-де-Мариола</td>
+            <td class="n">~75 км</td>
+            <td class="n">209 € <span class="sub">дети до 12 лет 125 €</span></td>
+            <td class="n">191 на TripAdvisor</td>
+          </tr>
+          <tr>
+            <td><a href="https://www.colectivia.com/comercio/airglobo">AirGlobo</a></td>
+            <td>Картахена (Мурсия)</td>
+            <td class="n">~130 км</td>
+            <td class="n">131–190 € <span class="sub">приват на двоих 550–650 €</span></td>
+            <td class="n">131 в Google</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Барселона и Каталония — главный кластер страны</h3>
+    <p>8+ компаний, все летают в 30–70 км от Барселоны в глубине (над городом нельзя — зона аэропорта, на побережье — бриз, та же история, что у вас). Формат у всех одинаковый: вылет на рассвете, один рейс в день, час в воздухе, кава и завтрак, вся программа ~3–4 часа.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Оператор</th><th>Зона</th><th>Цена за человека</th><th>Отзывы TripAdvisor</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://www.globuskontiki.com/en/">Globus Kon-Tiki</a><span class="sub">с 1988, старейший</span></td><td>Игуалада, вид на Монсеррат</td><td class="n">160–190 €</td><td class="n">~620</td></tr>
+          <tr><td><a href="https://ballooning.es/">Ballooning</a></td><td>Кардедеу, 30 мин от Барселоны</td><td class="n">160–180 €</td><td class="n">474</td></tr>
+          <tr><td><a href="https://voldecoloms.cat/es/">Vol de Coloms</a><span class="sub">с 1992, 5 шаров на 60+ мест</span></td><td>вулканы Гарроча</td><td class="n">195–225 €</td><td class="n">323</td></tr>
+          <tr><td><a href="https://www.caminsdevent.com/es/reserva-ahora/">Camins de Vent</a></td><td>Игуалада</td><td class="n">159–179 € <span class="sub">VIP-гастрополёт до 1900 €</span></td><td class="n">156</td></tr>
+          <tr><td><a href="https://www.globusvoltor.com/en/hot-air-balloon-flights-catalonia/">Globus Voltor</a></td><td>от Монсеррата до Коста-Бравы</td><td class="n">180–195 €</td><td class="n">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Остальная Испания — ориентиры цен</h3>
+    <p>Сеговия (главный хаб страны) 150–205 €, Мадрид 99–245 € в зависимости от пакета, Андалусия 185–220 €, Мальорка 130–190 €. Везде одно и то же: рассвет, глубинка, корзины на 4–16 человек.</p>
+
+    <p><b>Что это даёт вам:</b> цена 185–210 € за человека в вашем регионе — подтверждённая рынком. Продажи идут в основном напрямую и через мелкие агентства: крупные агрегаторы (GetYourGuide, Civitatis) в Валенсийском регионе шары вообще не продают. Это редкий случай, когда канал продаж «отели и туристы Бенидорма» реально свободен.</p>
+  </section>
+
+  <!-- ============ 4. ИСПАНИЯ VS КАППАДОКИЯ ============ -->
+  <section id="cappadocia">
+    <div class="sec-label"><span>04</span> · Масштаб</div>
+    <h2>Испания против Каппадокии: почему там летают все, а тут — мало кто</h2>
+
+    <div class="chart-block">
+      <div class="chart-title">Пассажиров на воздушных шарах в год</div>
+      <div class="chart-sub">Каппадокия, 2025 г. — против Сеговии, главного центра шаров Испании (2023 г.)</div>
+      <div class="bar-line">
+        <div class="bar-name">Каппадокия</div>
+        <div class="bar-track"><div class="bar-fill" style="width:100%; background:var(--chart-1)" title="754 098 пассажиров за 2025 год"></div></div>
+        <div class="bar-val">754 098</div>
+      </div>
+      <div class="bar-line">
+        <div class="bar-name">Сеговия</div>
+        <div class="bar-track"><div class="bar-fill" style="width:1.9%; background:var(--chart-1)" title="14 568 пассажиров за 2023 год"></div></div>
+        <div class="bar-val">14 568</div>
+      </div>
+      <div class="chart-foot">Разница — в ~50 раз при почти одинаковой цене билета. Источники: губернаторство Невшехира <a href="https://www.airporthaber2.com/havacilik-haberleri/kapadokyada-balon-turizmi-750-bin-yolcuyu-asti.html">[1]</a>, отраслевая статистика Сеговии <a href="https://www.xataka.com/magnet/segovia-se-prometia-felices-como-destino-turistico-para-vuelos-globo-que-topo-ganaderos">[2]</a>.</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>Каппадокия</th><th>Испания (вся страна)</th></tr></thead>
+        <tbody>
+          <tr><td>Пассажиров в год</td><td class="n">754 тыс. (2025)</td><td class="n">оценочно 30–50 тыс.</td></tr>
+          <tr><td>Лётных дней в году</td><td class="n">220–250</td><td class="n">~100–150 <span class="sub">в плохую зиму — 3 месяца простоя подряд</span></td></tr>
+          <tr><td>Шаров</td><td class="n">354 <span class="sub">до 150 в небе одним утром</span></td><td class="n">~367 зарегистрировано <span class="sub">но раскиданы по всей стране</span></td></tr>
+          <tr><td>Корзины</td><td class="n">на 20–28 человек</td><td class="n">на 4–16 человек</td></tr>
+          <tr><td>Билет</td><td class="n">160–280 € в сезон</td><td class="n">150–250 €</td></tr>
+          <tr><td>Выручка отрасли</td><td class="n">100+ млн € в год</td><td class="n">Сеговия ~2,6 млн € в год</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><b>Почему такая разница.</b> В Каппадокии сухой континентальный климат и защищённые от ветра долины — стабильные рассветы 220+ дней в году. Плюс сам ландшафт (скалы, «камины фей») — аттракцион, ради которого туристы прилетают специально. Плюс огромные корзины: один полёт 25-местного шара приносит 3–6 тыс. €. В Испании погода капризнее, зоны разрознены, корзины меньше — поэтому бизнес есть, но скромный <a href="https://www.dailysabah.com/turkiye/turkiyes-cappadocia-leads-global-hot-air-balloon-tourism-last-year/news">[Daily Sabah]</a>.</p>
+    <p><b>Вывод для Бенидорма:</b> копия Каппадокии в Испании невозможна — климат и география не те. Реалистичный образец для подражания — не Каппадокия, а Aeroglobo или Tot Globo: 1–2 шара, полёты по выходным и в сезон, 185–209 € с человека.</p>
+  </section>
+
+  <!-- ============ 5. ГДЕ ЛЕТАТЬ ============ -->
+  <section id="where">
+    <div class="sec-label"><span>05</span> · География</div>
+    <h2>Где реально летать, если жить в Бенидорме</h2>
+
+    <p>Хорошая новость: долины в глубине провинции Аликанте пригодны для полётов, и это уже доказано практикой — там летают.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Зона</th><th>От Бенидорма</th><th>Кто там уже летает</th><th>Комментарий</th></tr></thead>
+        <tbody>
+          <tr><td>Алькой и долины вокруг</td><td class="n">~55 км</td><td>брокер Viajes en Globo продаёт полёты</td><td>ближайшая подтверждённая зона</td></tr>
+          <tr><td>Бокайрент / Сьерра-де-Мариола</td><td class="n">~75 км</td><td>Tot Globo, круглый год</td><td>самая обкатанная зона; с высоты на рассвете видно море</td></tr>
+          <tr><td>Косентайна, Биар (долина Виналопо)</td><td class="n">~60–70 км</td><td>эпизодические полёты</td><td>кандидаты под собственную зону</td></tr>
+          <tr><td>Катраль / Эльче (Вега-Баха)</td><td class="n">~80–90 км</td><td>Aeroglobo, каждые выходные</td><td>занято главным конкурентом</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Как согласовывается полёт (проще, чем кажется)</h3>
+    <p><b>Воздух.</b> Разрешение на каждый полёт не нужно. Эти долины — вне контролируемой зоны аэропорта Аликанте; шар летает по общим правилам визуальных полётов. Позиция AESA: мэрия не может запретить пролёт над городом — воздух регулирует государство, а не муниципалитет <a href="https://www.seguridadaerea.gob.es/sites/default/files/Preguntas%20y%20respuestas.pdf%20(globos).pdf">[официальные ответы AESA операторам, PDF]</a>.</p>
+    <p><b>Земля.</b> А вот с землёй договариваться нужно: место старта — аренда/договорённость с владельцем поля или мэрией; на посадку разрешение по закону не требуется, но все операторы заранее дружат с фермерами по маршрутам — иначе конфликты (в Сеговии животноводы добились зон запрета полётов <a href="https://www.xataka.com/magnet/segovia-se-prometia-felices-como-destino-turistico-para-vuelos-globo-que-topo-ganaderos">[история конфликта]</a>).</p>
+    <p><b>Время вылетов</b> — всегда рассвет (летом сбор ~6:30, зимой ~8:00), один рейс в день. Это не ваш выбор, это физика.</p>
+  </section>
+
+  <!-- ============ 6. КАК ОТКРЫТЬ ============ -->
+  <section id="howto">
+    <div class="sec-label"><span>06</span> · Легализация</div>
+    <h2>Как открыть: пошаговый план</h2>
+
+    <p>Главная приятная неожиданность: в ЕС для коммерческих полётов на шаре <b>не нужна лицензия авиакомпании (AOC)</b>. Достаточно декларации в авиационное агентство AESA — она бесплатна и подаётся онлайн. Это подтверждено текстом регламента ЕС 2018/395 и проверено независимо <a href="https://www.seguridadaerea.gob.es/en/ambitos/operaciones-aereas/operaciones-de-trabajos-aereos/operaciones-comerciales-con-globos-reg-2018-395">[страница AESA]</a>, <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32018R0395">[регламент]</a>.</p>
+
+    <ol class="steps">
+      <li>
+        <b class="t">Пилот: свой или наёмный</b>
+        <p>Что: лицензия BPL с коммерческим допуском (раздел 7) — или наём пилота. Это самый долгий пункт всего плана, начинать с него.</p>
+        <span class="give">Даст: право возить пассажиров за деньги</span>
+      </li>
+      <li>
+        <b class="t">Фирма SL + реестр активного туризма</b>
+        <p>Что: открыть SL (можно с капиталом от 1 €, закон «Crea y Crece») и подать простую декларацию в реестр туризма региона Валенсия (turismo activo). Где: нотариус + онлайн-портал туризма провинции Аликанте.</p>
+        <span class="give">Даст: юрлицо и право продавать туруслуги · ~1 месяц</span>
+      </li>
+      <li>
+        <b class="t">Шар: покупка и регистрация</b>
+        <p>Что: купить шар (раздел 8), зарегистрировать в реестре AESA (номер EC-…), пройти инспекцию годности (ARC) в одобренной организации. Ближайший сервис — завод Ultramagic в Игуаладе.</p>
+        <span class="give">Даст: легальное воздушное судно · 1–3 месяца с доставкой</span>
+      </li>
+      <li>
+        <b class="t">Страховка</b>
+        <p>Что: обязательный полис по регламенту ЕС 785/2004 — ~310 тыс. € покрытия на каждого пассажира плюс ответственность перед третьими лицами. Где: авиастраховой брокер. Ориентир цены: от ~2–5 тыс. €/год, точно скажет только котировка.</p>
+        <span class="give">Даст: допуск к коммерческим полётам</span>
+      </li>
+      <li>
+        <b class="t">Руководства по эксплуатации</b>
+        <p>Что: написать операционный мануал, процедуры безопасности и план на ЧП — у AESA есть готовые шаблоны-гайды. Плюс очные курсы первой помощи и тушения пожара для команды.</p>
+        <span class="give">Даст: комплект документов для декларации · 1–2 месяца</span>
+      </li>
+      <li>
+        <b class="t">Декларация оператора в AESA</b>
+        <p>Что: онлайн-форма в Sede AESA. Бесплатно. Летать можно сразу после подачи — но стоит дождаться подтверждения регистрации. Вы попадёте в открытый список операторов шаров Испании.</p>
+        <span class="give">Даст: право на коммерческие полёты во всём ЕС</span>
+      </li>
+      <li>
+        <b class="t">Земля и логистика</b>
+        <p>Что: договоры на стартовые поля в выбранной долине, фургон + прицеп, точка сбора клиентов в Бенидорме, трансфер (микроавтобус), наземная команда 2 человека.</p>
+        <span class="give">Даст: работающий маршрут «отель — поле — небо — кава — отель»</span>
+      </li>
+      <li>
+        <b class="t">Продажи</b>
+        <p>Что: сайт с онлайн-бронированием, стойки и консьержи отелей Бенидорма, экскурсионные агентства (Excursiones Benidorm уже продаёт чужие полёты), TripAdvisor/Google-карточка. Агрегаторы — по желанию: они берут 20–30% комиссии, но в этом регионе почти не работают.</p>
+        <span class="give">Даст: загрузку корзины — главный фактор прибыли</span>
+      </li>
+    </ol>
+
+    <div class="note"><b>Сроки:</b> при готовом пилоте — 3–6 месяцев от решения до первого коммерческого полёта. Если учиться самому — прибавьте 1,5–2 года. Оценка на основе процедур AESA; официального норматива нет.</div>
+  </section>
+
+  <!-- ============ 7. ПИЛОТ ============ -->
+  <section id="pilot">
+    <div class="sec-label"><span>07</span> · Обучение</div>
+    <h2>Как самому стать пилотом (да, это реально)</h2>
+
+    <p>Лицензия единая для всего ЕС — BPL (Balloon Pilot Licence). Учиться можно в Испании, экзамены принимает AESA. Знание испанского не обязательно: главная школа страны учит на английском, обязательной языковой отметки для пилотов шаров в ЕС нет.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Этап</th><th>Требования</th><th>Время</th><th>Деньги (оценка)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>Базовая лицензия BPL</b></td>
+            <td>с 16 лет; 16 ч налёта (12 с инструктором), 20 взлётов-посадок, самостоятельный полёт; теория — 9 предметов, 120 вопросов; медсправка</td>
+            <td class="n">интенсив ~4 недели, реально 2–12 мес.</td>
+            <td class="n">~4 200–7 000 €</td>
+          </tr>
+          <tr>
+            <td><b>Коммерческий допуск</b></td>
+            <td>18+; 50 часов и 50 взлётов-посадок командиром; экзамен-проверка; медсертификат класса 2</td>
+            <td class="n">ещё ~1 сезон налёта</td>
+            <td class="n">~3 000–8 000 € <span class="sub">аренда шара/полёты для налёта</span></td>
+          </tr>
+          <tr>
+            <td><b>Большие шары</b></td>
+            <td>корзины на 10+ человек — это классы C/D: нужно 200–300 часов налёта</td>
+            <td class="n">2–4 года практики</td>
+            <td class="n">—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Где учиться</h3>
+    <p><b><a href="https://ultramagic.com/training-school/">Школа Ultramagic</a></b> (Игуалада, час от Барселоны) — при заводе-производителе, EASA-школа с 30-летним стажем, английский или испанский, помогают с медсертификатом. Там же — курсы по обслуживанию шаров. Ориентир цены полного курса: 3 500 € + налог по старому прайсу, к 2026 закладывайте 5–7 тыс. € <a href="https://ultramagic.com/convocatoria-subvencion-50-curso-licencia-piloto-globo-de-aire-caliente/">[прайс курса]</a>. Ещё варианты: <a href="https://globosboreal.com/en/en-escuela-de-pilotos-de-globo-aerostatico">Globos Boreal</a> в Сеговии (школа с 1987 г., «16 часов = 1 месяц») и <a href="https://www.caminsdevent.com/es/blog/2586-camins-de-vent-escuela-de-pilotos-de-globo-aerostatico.html">Camins de Vent</a> в Каталонии.</p>
+
+    <h3>Где берут наёмных пилотов</h3>
+    <p>Официальной биржи нет. Работают три канала: доски объявлений балунистов (<a href="https://www.zebedeelist.co.uk/">Zebedee List</a> — главная в Европе, есть раздел вакансий; <a href="http://www.blastvalve.com/Classifieds/Help_Wanted/">BlastValve</a>), сарафан через операторов и фестивали (European Balloon Festival в Игуаладе, 8–12 июля 2026), и сезонные пилоты из Каппадокии — зимой у них в Европе простой. Зарплаты в Европе: новичок ~23–35 тыс. €/год, опытный 40–63 тыс. €, чаще платят за полёт.</p>
+
+    <h3>Ремонт и обслуживание — можно освоить самому</h3>
+    <p>Ежегодную инспекцию делает только сертифицированная организация (в Испании — тот же завод Ultramagic; пакет с продлением документов ~350–400 € у независимых станций ЕС). Но текущий уход и мелкий ремонт — можно самому: у Cameron есть 2-дневный курс для владельцев (~£425), Kubíček обучает владельцев до статуса «сертифицированный ремонтник» по своим шарам и выкладывает бесплатные видеоуроки <a href="https://kubicekballoons.com/en/maintenance-tutorials/">[уроки]</a>. Серьёзный ремонт купола — только производитель или одобренная станция.</p>
+  </section>
+
+  <!-- ============ 8. ОБОРУДОВАНИЕ ============ -->
+  <section id="equipment">
+    <div class="sec-label"><span>08</span> · Оборудование</div>
+    <h2>Шары: где купить, сколько стоят, какие бывают корзины</h2>
+
+    <p>Производителей мирового уровня четыре, и один из них — испанский, в часе езды от Барселоны: <a href="https://ultramagic.com/contact/">Ultramagic</a> (Игуалада) — №2 в мире, 80–120 шаров в год. Остальные: <a href="https://www.cameronballoons.co.uk/">Cameron Balloons</a> (Англия, крупнейший), <a href="https://kubicekballoons.com/en/products/">Kubíček</a> (Чехия), <a href="https://lindstrand.com/">Lindstrand</a> (Англия). Для вас Ultramagic — лучший вариант: завод, сервис, инспекции и школа в одном месте.</p>
+
+    <h3>Цены на новые комплекты (купол + корзина + горелка + баллоны)</h3>
+    <p>По официальному евро-прайсу Cameron (январь 2023, без налогов; суммы перепроверены по самому прайсу). К 2026 году закладывайте +10–15% на инфляцию.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Вместимость корзины</th><th>Состав</th><th>Цена комплекта</th></tr></thead>
+        <tbody>
+          <tr><td>3–4 пассажира + пилот</td><td>купол Z-105, открытая корзина, двойная горелка, 3 баллона</td><td class="n">~52 000 €</td></tr>
+          <tr><td>8 пассажиров + пилот</td><td>купол Z-210, корзина с перегородками, тройная горелка, 5 баллонов</td><td class="n">~90 000 €</td></tr>
+          <tr><td>12 + пилот</td><td>купол Z-250, корзина 12+1, четверная горелка, 6 баллонов</td><td class="n">~102 000 €</td></tr>
+          <tr><td>16 + пилот</td><td>купол Z-315, корзина 16+1</td><td class="n">~115–125 000 €</td></tr>
+          <tr><td>28–32 пассажира (как в Каппадокии)</td><td>купола Z-600/Z-750, корзина до 32+2</td><td class="n">~170–185 000 €</td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="2">Плюс: вентилятор для наддува 1,8–3 тыс. €, прицеп 7–17 тыс. €, рация/приборы 0,5–4 тыс. €, фургон</td><td class="n">+10–25 000 €</td></tr></tfoot>
+      </table>
+    </div>
+    <p style="font-size:14px; color:var(--ink-3)">Источник: <a href="https://cameron-balloons.com/wp-content/uploads/2023/02/Euro-Prices-January-2023.pdf">прайс Cameron, PDF</a>. Корзины бывают открытые (2–6 мест) и с перегородками — T, double-T и т.д., от 5+1 до 32+2; по нормам максимум 6 пассажиров в одном отсеке.</p>
+
+    <h3>Б/у — вдвое-втрое дешевле</h3>
+    <p>Главный параметр — часы налёта купола: обычная ткань живёт ~400 часов, усиленная — 600. Живые примеры с досок объявлений (2026): Cameron Z-120 на 4–5 мест, налёт 460 ч — <b>18 800 €</b> со всем комплектом; почти новый Z-250 (15 ч) — 69 800 €; 28-местный Kubíček — ~69 000 €. Где искать: <a href="https://www.zebedeelist.co.uk/list/complete-balloons/">Zebedee List</a>, <a href="https://www.balloons4sale.eu/">balloons4sale.eu</a>, <a href="https://swapballoon.com/">SwapBalloon</a>, в Испании — <a href="https://www.milanuncios.com/anuncios/globo-aerostatico.htm">Milanuncios</a>.</p>
+
+    <h3>Расходники и содержание</h3>
+    <p>Пропан: средний шар сжигает ~40–60 кг за час; при испанской оптовой цене 1,6–1,8 €/кг это <b>65–105 € за полёт</b> (большой 20-местный — до 300 €). Ежегодная инспекция + продление документов: ~350–400 € у независимых станций ЕС, плюс ~1–3 тыс. €/год на мелкий ремонт. Топливные шланги меняются раз в 10 лет.</p>
+  </section>
+
+  <!-- ============ 9. ЭКОНОМИКА ============ -->
+  <section id="economics">
+    <div class="sec-label"><span>09</span> · Деньги</div>
+    <h2>Экономика: сколько можно заработать</h2>
+
+    <div class="note"><b>Честная оговорка:</b> владельцы шаров публично прибыль не раскрывают — ни в Испании, ни где-либо. Расчёт ниже собран из проверенных цен (билеты, пропан, страховка, зарплаты) — это оценка, а не бухгалтерия действующей компании.</div>
+
+    <h3>Один полёт (корзина на 8 мест, загрузка 70%)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Статья</th><th>Сумма</th></tr></thead>
+        <tbody>
+          <tr><td>Выручка: ~5–6 пассажиров × 190 €</td><td class="n">+1 000–1 150 €</td></tr>
+          <tr><td>Пропан</td><td class="n">−65–105 €</td></tr>
+          <tr><td>Наземная команда (2 чел. × утро)</td><td class="n">−100–150 €</td></tr>
+          <tr><td>Пилот (если наёмный, ставка за полёт)</td><td class="n">−100–200 €</td></tr>
+          <tr><td>Завтрак, кава, дипломы</td><td class="n">−50–80 €</td></tr>
+          <tr><td>Фургон, бензин</td><td class="n">−30–50 €</td></tr>
+        </tbody>
+        <tfoot><tr><td>Остаётся с полёта (до постоянных расходов)</td><td class="n">≈ +500–700 €</td></tr></tfoot>
+      </table>
+    </div>
+    <p>Если продавать через агрегатор — минус ещё 20–30% с билета. Поэтому все живут прямыми продажами и отелями.</p>
+
+    <h3>Год работы: три сценария</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>А. Агент без шара</th><th>Б. Свой б/у шар, вы — пилот</th><th>В. Новый шар 8+1, наёмный пилот</th></tr></thead>
+        <tbody>
+          <tr><td>Вложения на старте</td><td class="n">~3–5 тыс. €</td><td class="n">~60–90 тыс. €</td><td class="n">~130–150 тыс. €</td></tr>
+          <tr><td>Что входит</td><td>сайт, реклама, договоры с Aeroglobo / Tot Globo</td><td>б/у шар 20–50 тыс., фургон+прицеп, обучение до коммерческого допуска ~10–15 тыс.</td><td>новый комплект ~90 тыс., фургон+прицеп, документы, запас на сезон</td></tr>
+          <tr><td>Полётов в год</td><td class="n">—</td><td class="n">100–130</td><td class="n">100–130</td></tr>
+          <tr><td>Выручка в год</td><td class="n">комиссия 15–20% с билета</td><td class="n">~100–140 тыс. €</td><td class="n">~100–140 тыс. €</td></tr>
+          <tr><td>Расходы в год</td><td class="n">минимальные</td><td class="n">~60–80 тыс. € <span class="sub">прямые + страховка 3–8 тыс. + ТО + маркетинг</span></td><td class="n">~80–105 тыс. € <span class="sub">то же + пилот</span></td></tr>
+          <tr><td><b>Прибыль до налогов</b></td><td class="n"><b>5–15 тыс. €</b></td><td class="n"><b>~30–50 тыс. €</b></td><td class="n"><b>~10–30 тыс. €</b></td></tr>
+          <tr><td>Окупаемость</td><td class="n">сразу</td><td class="n">2–4 сезона</td><td class="n">5–8 лет</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><b>Главные рычаги прибыли</b> — по порядку важности: 1) загрузка корзины (пустые места летают бесплатно), 2) вы сами — пилот (экономия 15–25 тыс. €/год), 3) прямые продажи вместо агрегаторов, 4) размер корзины (12 мест выгоднее 8 при том же экипаже). Дополнительный доход — реклама на куполе: съёмный баннер стоит рекламодателю 1 800–2 500 € <a href="https://www.globos.es/blog/publicidad-en-globo-para-su-empresa">[расценки]</a>.</p>
+
+    <div class="quote">
+      «Если год выдался плохой, мы можем простоять на земле три месяца подряд»
+      <span class="who">— оператор Volar en Asturias о зиме, из официального FAQ. Погодные отмены по отрасли — 30–40% запланированных полётов</span>
+    </div>
+  </section>
+
+  <!-- ============ 10. РИСКИ ============ -->
+  <section id="risks">
+    <div class="sec-label"><span>10</span> · Трезвый взгляд</div>
+    <h2>Подводные камни</h2>
+
+    <ul class="risk">
+      <li><b>Погода — треть выручки мимо.</b> 30–40% полётов отменяется; клиентам переносят даты или возвращают деньги. Зимой возможны месяцы простоя, а постоянные расходы (страховка, кредит за шар, зарплаты) идут.</li>
+      <li><b>Логистика «в 6 утра за 60–90 км».</b> Турист Бенидорма приехал отдыхать и спать. Вставать в 5:30 и ехать час в горы готовы не все — это главный вопрос к спросу, и проверять его надо до покупки шара (сценарий «Агент»).</li>
+      <li><b>Дефицит пилотов.</b> В Испании пилотов шаров мало, хорошие разобраны операторами. Наёмный пилот съедает 15–25 тыс. €/год прибыли. Свой допуск — 1,5–2 года пути.</li>
+      <li><b>Землевладельцы.</b> Кейс Сеговии: фермеры добились зон запрета полётов из-за стресса скота и посадок на пастбища. Отношения с владельцами полей — актив не менее важный, чем шар.</li>
+      <li><b>Безопасность = бизнес.</b> Шар — сертифицируемое воздушное судно, а не аттракцион. Один серьёзный инцидент закрывает компанию навсегда. Отсюда все расходы на инспекции, страховку и процедуры — на них не экономят.</li>
+      <li><b>Сезонность спроса.</b> Пик — май–сентябрь. Хорошая новость для Бенидорма: туристический сезон здесь длиннее, чем где-либо в Испании (город живёт круглый год, включая зимующих северян).</li>
+      <li><b>Один рейс в день.</b> Потолок выручки жёсткий: одна корзина × один рассвет. Масштабирование — только вторым шаром и вторым пилотом.</li>
+    </ul>
+  </section>
+
+  <!-- ============ 11. РЕКОМЕНДАЦИЯ ============ -->
+  <section id="action">
+    <div class="sec-label"><span>11</span> · План действий</div>
+    <h2>Что делать дальше: рекомендация</h2>
+
+    <p>Идти по нарастающей, не покупая шар до проверки спроса:</p>
+
+    <ol class="steps">
+      <li>
+        <b class="t">Сейчас: проверить спрос за ~3–5 тыс. € (сценарий «Агент»)</b>
+        <p>Договориться с Aeroglobo и Tot Globo о партнёрской продаже (комиссия ~15–20%), сделать сайт «Полёты на шаре — Коста-Бланка» на русском/английском/испанском, зайти в отели и к консьержам Бенидорма. Полгода продаж покажут реальный спрос — цифрами, а не гипотезой.</p>
+        <span class="give">Даст: ответ «есть ли клиент», доход с первого месяца, связи в отрасли</span>
+      </li>
+      <li>
+        <b class="t">Параллельно: начать обучение на BPL в школе Ultramagic</b>
+        <p>Съездить в Игуаладу (можно совместить с European Balloon Festival 8–12 июля), сделать пробный полёт, запросить актуальную цену курса. Если продажи из шага 1 пошли — к моменту коммерческого допуска у вас уже будет клиентская база.</p>
+        <span class="give">Даст: лицензию через 1,5–2 года и знание отрасли изнутри</span>
+      </li>
+      <li>
+        <b class="t">Потом: свой б/у шар и своя зона</b>
+        <p>Купить б/у шар на 8 мест (~40–60 тыс. € с оборудованием), открыть зону в долинах Алькоя/Косентайны — ближе всех к Бенидорму, ни у кого не занята. Декларация AESA, страховка, договоры с полями — и вы первый оператор «от Бенидорма».</p>
+        <span class="give">Даст: бизнес с прибылью ~30–50 тыс. €/год и потенциалом второго шара</span>
+      </li>
+    </ol>
+
+    <p>Если хочется быстрее и без авиации вообще — сценарий «Агент» сам по себе честный маленький бизнес: продавать полёты, трансферы и фото-пакеты, не владея шаром.</p>
+  </section>
+
+  <!-- ============ 12. ССЫЛКИ ============ -->
+  <section id="links">
+    <div class="sec-label"><span>12</span> · Материалы</div>
+    <h2>Все ссылки и видео</h2>
+
+    <div class="links-grid">
+      <div class="link-card">
+        <h3>На русском — почитать и посмотреть</h3>
+        <ul>
+          <li><span class="lang ru">RU</span><a href="https://www.vokrugsveta.ru/article/292592/">«Заклинатели ветров Каппадокии» — Вокруг Света</a> — лучшее на русском о работе пилота изнутри</li>
+          <li><span class="lang ru">RU</span><a href="https://travel.24tv.ua/ru/vozdushnye-shary-kappadokii-kogda-pojavilas-jeta-turisticheskaja_n3077149">Как появилась индустрия шаров Каппадокии — 24 канал</a></li>
+          <li><span class="lang ru">RU</span><a href="https://www.turk-trip.ru/vozdushnye-shary-v-kappadokii.html">Цены и сезоны Каппадокии — Turk-Trip</a></li>
+          <li><span class="lang ru">RU</span><a href="https://mag.russpass.ru/rubric/instrukcii/kak-poletat-na-vozdushnom-share">Полёты и обучение в России — RUSSPASS</a></li>
+          <li><span class="lang ru">RU</span><a href="https://alterainvest.ru/rus/biznes-idei/detail-1645700/">Бизнес-план полётов на шаре (РФ)</a> — цифры оптимистичные, брать как ориентир</li>
+        </ul>
+      </div>
+      <div class="link-card">
+        <h3>Видео</h3>
+        <ul>
+          <li><span class="lang ru">RU</span><a href="https://www.youtube.com/watch?v=XoA_XOPFlIA">Шары Каппадокии: цены и лайфхаки — ALLY TRAVEL</a></li>
+          <li><span class="lang ru">RU</span><a href="https://www.youtube.com/watch?v=0hvQprSbt2E">Каппадокия: цены и шары — Денис Исаев</a></li>
+          <li><span class="lang ru">RU</span><a href="https://www.youtube.com/watch?v=_yr3NYSPoWM">Полёт от взлёта до посадки, 4K — Konstantin Sorokin</a></li>
+          <li><span class="lang">EN</span><a href="https://www.youtube.com/watch?v=_INeU8TXWxo">Почему шары такие дорогие — Business Insider, репортаж с завода Ultramagic</a></li>
+          <li><span class="lang">EN</span><a href="https://www.youtube.com/watch?v=Mgm1ULc4Azc">День пилота в Каппадокии — World Towning</a></li>
+        </ul>
+        <p style="font-size:13px; color:var(--ink-3); margin:10px 0 0">Честно: русскоязычных разборов именно бизнеса шаров на YouTube нет — проверено ~15 поисковых выдач. Русский сегмент — тревел-влоги глазами туриста.</p>
+      </div>
+      <div class="link-card">
+        <h3>Официальное (законы, лицензии)</h3>
+        <ul>
+          <li><span class="lang">ES</span><a href="https://www.seguridadaerea.gob.es/en/ambitos/operaciones-aereas/operaciones-de-trabajos-aereos/operaciones-comerciales-con-globos-reg-2018-395">AESA: коммерческие полёты на шарах</a></li>
+          <li><span class="lang">ES</span><a href="https://www.seguridadaerea.gob.es/sites/default/files/Preguntas%20y%20respuestas.pdf%20(globos).pdf">AESA: ответы на вопросы операторов (PDF)</a></li>
+          <li><span class="lang">ES</span><a href="https://www.seguridadaerea.gob.es/sites/default/files/listado_operadores_globos.pdf">Список всех операторов шаров Испании (PDF)</a></li>
+          <li><span class="lang">EN</span><a href="https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-balloons">EASA: правила для шаров (полный свод)</a></li>
+          <li><span class="lang">ES</span><a href="https://www.seguridadaerea.gob.es/en/ambitos/licencias-y-medicina-aeronautica/licencias-al-personal-de-vuelo/licencias-de-piloto-de-globo-bpl">AESA: лицензия пилота BPL</a></li>
+          <li><span class="lang">ES</span><a href="https://www.divulgameteo.es/archivos/articulos/meteoroteca/Ocurrencia-brisa-marina-Alicante.pdf">Исследование морского бриза в Аликанте (PDF)</a></li>
+        </ul>
+      </div>
+      <div class="link-card">
+        <h3>Купить шар и учиться</h3>
+        <ul>
+          <li><span class="lang">EN</span><a href="https://cameron-balloons.com/wp-content/uploads/2023/02/Euro-Prices-January-2023.pdf">Прайс Cameron в евро (PDF)</a></li>
+          <li><span class="lang">EN</span><a href="https://ultramagic.com/">Ultramagic — завод и школа в Игуаладе</a></li>
+          <li><span class="lang">EN</span><a href="https://kubicekballoons.com/en/products/">Kubíček Balloons</a></li>
+          <li><span class="lang">EN</span><a href="https://www.zebedeelist.co.uk/list/complete-balloons/">Zebedee List — б/у шары и вакансии</a></li>
+          <li><span class="lang">EN</span><a href="https://www.balloons4sale.eu/">Balloons4sale.eu — б/у по Европе</a></li>
+          <li><span class="lang">ES</span><a href="https://globosboreal.com/en/en-escuela-de-pilotos-de-globo-aerostatico">Школа Globos Boreal (Сеговия)</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>Методика: 15 исследовательских агентов, 442 обращения к источникам (сайты операторов, AESA, EASA, ENAIRE, прайсы производителей, научные публикации, доски объявлений). Шесть ключевых утверждений — про декларацию AESA вместо лицензии авиакомпании, требования к пилоту, цены комплектов на 3–4 и 8 мест, цены билетов и отсутствие полётов над Бенидормом — перепроверены отдельными независимыми проверками, все подтвердились. Оценки прибыли помечены как оценки. Цены могли измениться после августа 2026 — перед решениями сверяйтесь с первоисточниками по ссылкам.</p>
+  </footer>
+
+</div>
